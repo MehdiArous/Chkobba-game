@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chkobba</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+</head>
+
+<body>
+    <section id="lobby">
+        <h1>Chkobba</h1>
+        <img src="icon.svg" alt="Chkoba" width="96" height="96">
+        <button id="create-btn">Create a room</button>
+        <p>or join a friend's room</p>
+        <input id="code-input" maxlength="4" placeholder="CODE" autocomplete="off">
+        <button id="join-btn">Join</button>
+        <p id="lobby-msg"></p>
+    </section>
+
+    <div id="game" hidden>
+        <header id="top-bar">
+            <span>Room: <span id="room-code"></span></span>
+            <span>You <span id="score-me">0</span> - <span id="score-opp">0</span> Friend</span>
+            <button id="leave-btn">Leave</button>
+        </header>
+
+        <main>
+            <section id="opponent-zone">
+                <div id="opponent-hand" class="card-row"></div>
+                <p class="info">Friend's captured: <span id="opp-captured">0</span> | Chkobas: <span
+                        id="opp-chkobas">0</span></p>
+            </section>
+
+            <section id="table-zone">
+                <p class="info">Deck: <span id="deck-count">0</span></p>
+                <div id="table" class="card-row"></div>
+                <p id="last-move"></p>
+                <p id="status">Waiting for players...</p>
+            </section>
+
+            <section id="player-zone">
+                <p class="info">Your captured: <span id="my-captured">0</span> | Chkobas: <span id="my-chkobas">0</span>
+                </p>
+                <div id="my-hand" class="card-row"></div>
+            </section>
+        </main>
+    </div>
+    <dialog id="leave-dialog">
+        <p>Leave the room? The game will end.</p>
+        <div class="dialog-actions">
+            <button id="leave-cancel">Stay</button>
+            <button id="leave-confirm">Leave</button>
+        </div>
+    </dialog>
+
+    <dialog id="summary-dialog">
+        <h2 id="summary-title"></h2>
+        <table id="summary-table">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>You</th>
+                    <th>Friend</th>
+                </tr>
+            </thead>
+            <tbody id="summary-rows"></tbody>
+            <tfoot id="summary-totals"></tfoot>
+        </table>
+        <p id="summary-note"></p>
+        <div class="dialog-actions">
+            <button id="summary-leave">Leave</button>
+            <button id="next-btn">Next round</button>
+        </div>
+    </dialog>
+
+    <div id="banner" hidden></div>
+    <div id="toast" hidden></div>
+    <script src="client.js"></script>
+</body>
+
+</html>
